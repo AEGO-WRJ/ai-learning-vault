@@ -1,0 +1,26 @@
+# Runtime user data & local stage
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+backend/.venv/
+.venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local design notes and assembled Pages output
+.agents/
+个人学习知识库-*功能需求*.md
+_site/

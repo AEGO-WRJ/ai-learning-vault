@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>研习手记</title>
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#1B2230"/>
+      <stop offset="1" stop-color="#121720"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#ink)"/>
+  <path d="M25 128A103 103 0 0 1 128 25H384A103 103 0 0 1 487 128"
+        fill="none" stroke="#FFF" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M98 138C156 138 201 148 249 173V373C201 347 155 336 98 336Z" fill="#F6F7F9"/>
+  <path d="M263 173C311 148 356 138 414 138V336C357 336 311 347 263 373Z" fill="#F6F7F9"/>
+  <path d="M263 173Q275 166 288 161V360Q275 366 263 373Z" fill="#D8E0EC"/>
+  <path d="M328 144Q351 138 381 136V246L355 228L328 254Z" fill="url(#cobalt)"/>
+</svg>

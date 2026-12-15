@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研习手记 · AI Learning Vault</title>
+  <meta name="description" content="面向大模型、推理系统与具身 VLA 的 Windows 本地知识工作台。浏览图文专著、追溯证据、运行算子测试并复盘面试。">
+  <script>
+    try {
+      if (localStorage.getItem('vault-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71C5.23 16.75 5.84 18 5.84 18c1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.6.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.44-2.7 5.41-5.27 5.7.42.36.78 1.06.78 2.14v3.02c0 .3.21.67.8.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#top"><img data-media="./media/app-icon.svg" width="36" height="36" alt="">研习手记 <small>v0.5</small></a>
+      <nav aria-label="页面导航">
+        <a href="#preview">界面预览</a>
+        <a href="#principles">设计原则</a>
+        <a href="#knowledge">知识体系</a>
+        <a href="#growth">成长机制</a>
+        <a href="#quickstart">快速启动</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" aria-label="切换深色主题" title="切换深色主题">
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+        </button>
+        <a class="repo" href="https://github.com/AEGO-WRJ/ai-learning-vault"><svg aria-hidden="true"><use href="#github"/></svg>GitHub 源码</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>让学习、验证与实战<wbr>形成闭环的本地知识工作台</h1>
+      <div class="intro">
+        <p>面向大模型架构、推理加速、分布式训练、后训练与具身 VLA 学习者。内置 64 条内容，涵盖图文专著、论文精读、摘要与项目手记，另有本地 Codex 只读问答与 3 个透明整理 Skill、算子实测环境、真实面试记录簿与互动技能树。</p>
+        <div class="actions">
+          <a class="button primary" href="#quickstart">快速在本地启动</a>
+          <a class="button" href="https://github.com/AEGO-WRJ/ai-learning-vault">浏览 GitHub 仓库</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>64</b> 篇内置条目</li>
+        <li><b>47</b> 张 <span>1536×1024</span> 工程图解</li>
+        <li><b>3</b> 个内置整理 Skill</li>
+        <li><b>100%</b> 本地 SQLite</li>
+      </ul>
+    </section>
+
+    <section id="preview" aria-label="界面预览">
+      <div class="screens" role="group" aria-label="切换桌面截图">
+        <label><input type="radio" name="screen" checked data-route="/" data-media="./media/screenshots/home-light.png" data-caption="从本周精选的三问导读开始，接着查看项目手记里还没讲清的问题。"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3Z"/></svg>学习案头</label>
+        <label><input type="radio" name="screen" data-route="/entries/attention-evolution" data-media="./media/screenshots/monograph-light.png" data-caption="沿着 Attention 演进图比较不同注意力机制，再对照公式和实现。"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>图文专著</label>
+        <label><input type="radio" name="screen" data-route="/growth" data-media="./media/screenshots/growth-dark.png" data-caption="展开六个技能分支，区分已经掌握、正在学习和尚未开始的节点。"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>成长与技能树</label>
+        <label><input type="radio" name="screen" data-route="/real-interviews" data-media="./media/screenshots/real-interviews-light.png" data-caption="未通过也保留上场经验，卡壳的真题可以带到下一次模拟面试。"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 12q10 5 20 0M12 13v3"/></svg>真实面试</label>
+        <label><input type="radio" name="screen" data-route="/ask" data-media="./media/screenshots/ask-dark.png" data-caption="用内置 Skill 把对话整理成草稿，按轮次查看模型和实际 Token 用量。"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 2-2ZM8 9h8m-8 4h5"/></svg>自由问答与 Skill</label>
+        <label><input type="radio" name="screen" data-route="/practice" data-media="./media/screenshots/practice-light.png" data-caption="测试用例的误差与耗时来自本机 Python 子进程，Codex 评语另列。"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>算子实测</label>
+      </div>
+      <figure class="window">
+        <figcaption class="bar">
+          <code id="route"></code>
+          <span id="caption" aria-live="polite"></span>
+          <button id="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg>放大查看原图</button>
+        </figcaption>
+        <button class="zoom" aria-label="放大当前截图"><img id="screenshot" width="1419" height="1003" alt=""></button>
+      </figure>
+    </section>
+
+    <section id="principles" class="chapter">
+      <h2>不自欺的工程原则</h2>
+      <dl class="ledger">
+        <div>
+          <dt>证据锚点与测量诚实</dt>
+          <dd>点击项目收益或论文指标，回到原文行号或段落。只测过端到端耗时，就明确写出「缺少单项计时」。仅有摘要的论文标记为 <code>abstract_only</code>，缺失指标写「未报告」。</dd>
+        </div>
+        <div>
+          <dt>真实执行与 AI 审阅严格分离</dt>
+          <dd>独立 Python 子进程运行测试，用 NumPy 对照预期输出，报告最大绝对误差。安装 PyTorch 后也能提交张量实现。Codex 点评与追问单独保存、单独展示。</dd>
+        </div>
+        <div>
+          <dt>只读沙箱与显式授权</dt>
+          <dd>本地资料默认保存在 <code>data/</code>。只有逐条开启「授权给 AI」的来源才会复制到 <code>data/codex_stage/</code>，供 <code>codex.exe exec --sandbox read-only</code> 读取。撤销授权后立即移除副本并重置线程。</dd>
+        </div>
+        <div id="growth">
+          <dt>鼓励上场的成长与实战系统</dt>
+          <dd>每场真实面试记录一次 <strong>+120 XP</strong>，未通过也不扣分。卡壳真题可一键转入提问、模拟重练或 Skill 收录。总等级和理论洞察、工程实现、面试实战三项属性按 <code>dedupe_key</code> 去重计分，六分支技能树记录掌握进度。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="knowledge" class="chapter">
+      <h2>内置知识体系与工程图解</h2>
+      <p>沿五条技术路线学习，再到论文和项目中核对。空库初始收录 42 个概念、21 篇论文和 1 个教学项目。</p>
+      <div class="explorer">
+        <div id="branches" role="group" aria-label="切换专题"></div>
+        <div id="contents" aria-live="polite"></div>
+      </div>
+      <div class="gallery">
+        <figure>
+          <button class="zoom"><img loading="lazy" data-media="./media/diagrams/attention-evolution.png" width="1536" height="1024" alt="放大 Attention 演进图解"></button>
+          <figcaption><b>Attention 演进</b> 从多头注意力到共享与压缩 KV</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom"><img loading="lazy" data-media="./media/diagrams/flash-attention-evo.png" width="1536" height="1024" alt="放大 FlashAttention 演进图解"></button>
+          <figcaption><b>FlashAttention</b> 分块计算与片上存储</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom"><img loading="lazy" data-media="./media/diagrams/megatron-tp-sp.png" width="1536" height="1024" alt="放大 Megatron-LM 并行图解"></button>
+          <figcaption><b>Megatron-LM</b> 对照张量并行与序列并行</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom"><img loading="lazy" data-media="./media/diagrams/grpo-dapo-rlvr.png" width="1536" height="1024" alt="放大 GRPO 与 DAPO 图解"></button>
+          <figcaption><b>GRPO 与 DAPO</b> 组内比较与可验证奖励</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="workflow" class="chapter">
+      <h2>从自由提问到沉淀闭环</h2>
+      <div class="split">
+        <div>
+          <h3>把一次回答写进知识库</h3>
+          <p>选中对话，用三份可查阅的 Markdown Skill 整理草稿。审校时可以核对库内互链，例如 <code>[[attention-evolution|Attention 演进]]</code>。</p>
+          <dl class="skills">
+            <dt><a href="https://github.com/AEGO-WRJ/ai-learning-vault/blob/main/backend/app/skills/concept-monograph.md">concept-monograph</a></dt>
+            <dd>把直觉、推导、算例和代码整理成概念专著。</dd>
+            <dt><a href="https://github.com/AEGO-WRJ/ai-learning-vault/blob/main/backend/app/skills/paper-deep-dive.md">paper-deep-dive</a></dt>
+            <dd>生成组会精读笔记，列明实验基线、消融与待核对项。</dd>
+            <dt><a href="https://github.com/AEGO-WRJ/ai-learning-vault/blob/main/backend/app/skills/knowledge-expand-update.md">knowledge-expand-update</a></dt>
+            <dd>预览增量小节，确认后追加到已有词条，保留原文。</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>核对每一轮的模型与额度</h3>
+          <p>每轮从 Codex 的 <code>turn.completed</code> 事件读取用量，再从本地会话日志补齐实际模型和推理用量。只展示已上报的数据。</p>
+          <dl class="usage">
+            <div><dt>input / cached</dt><dd>输入与缓存命中</dd></div>
+            <div><dt>output / reasoning</dt><dd>输出与推理 Token</dd></div>
+            <div><dt>rate_limits</dt><dd>额度窗口与重置时间</dd></div>
+          </dl>
+          <p>额度来自本地最新快照。没有快照时显示「暂无额度记录」，不根据 Token 数推算余额。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="chapter">
+      <h2>快速启动与技术架构</h2>
+      <p>准备 Windows 10/11、Git、Python 3.12、uv、Node.js 20.19 或 22.12 以上版本和 WebView2。使用 AI 功能时，另需安装并登录本地 Codex CLI。</p>
+      <div class="terminal">
+        <div class="bar"><span>Windows PowerShell</span><button id="copy" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg><span>复制命令</span></button></div>
+        <pre><code id="commands">git clone https://github.com/AEGO-WRJ/ai-learning-vault.git
+Set-Location ai-learning-vault
+Push-Location frontend
+cmd.exe /d /c "npm.cmd ci &amp;&amp; npm.cmd run build"
+Pop-Location
+uv venv --python 3.12 backend/.venv
+uv pip install --python backend/.venv/Scripts/python.exe numpy
+.\start-app.ps1</code></pre>
+      </div>
+      <p>首次启动由脚本安装后端依赖并打开桌面窗口。此后在仓库根目录运行 <code>.\start-app.ps1</code> 即可。</p>
+      <table aria-label="项目目录与技术架构">
+        <tbody>
+          <tr><th scope="row">backend/app/</th><td>FastAPI + SQLite WAL/FTS5</td><td>本地接口、资料快照与全文检索</td></tr>
+          <tr><th scope="row">frontend/src/</th><td>React 18 + TypeScript + Vite + KaTeX + Mermaid</td><td>图文阅读、公式渲染与交互练习</td></tr>
+          <tr><th scope="row">backend/app/desktop.py</th><td>PyWebView / WebView2</td><td>Windows 桌面窗口</td></tr>
+          <tr><th scope="row">backend/app/services/codex_client.py</th><td>Local Codex CLI</td><td>只读调用、会话续接与用量记录</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>研习手记 · AI Learning Vault</span>
+    <a href="https://github.com/AEGO-WRJ/ai-learning-vault">GitHub 仓库</a>
+    <a href="https://github.com/AEGO-WRJ/ai-learning-vault/blob/main/docs/ARCHITECTURE.md">系统架构</a>
+    <a href="https://github.com/AEGO-WRJ/ai-learning-vault/blob/main/docs/DESIGN_SYSTEM.md">设计系统</a>
+    <a href="https://github.com/AEGO-WRJ/ai-learning-vault/blob/main/LICENSE">MIT License</a>
+  </footer>
+
+  <dialog aria-label="查看原图">
+    <div class="bar"><span id="image-title"></span><button id="close" autofocus>关闭 <kbd>Esc</kbd></button></div>
+    <div class="viewport"><button title="切换适应窗口与原始尺寸"><img alt=""></button></div>
+  </dialog>
+</body>
+</html>
